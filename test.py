@@ -4,6 +4,7 @@ from tkinter import *
 class MainWindow(Tk):
 	def __init__(self, size=None):
 		super().__init__()
+		BG='#4387A8'
 		if size is None:
 			size = {"weight": 200, "height": 300}
 
@@ -14,7 +15,7 @@ class MainWindow(Tk):
 		              f"+{(screen_height - size["height"]) // 2}")
 
 		self.title("Выбор цвета")
-		self.configure(bg='#4387A8')
+		self.configure(bg=BG)
 
 		self.color = StringVar(value="Красный")
 		self.hexcode = StringVar(value="#FF0000")
@@ -22,12 +23,12 @@ class MainWindow(Tk):
 		Label(textvariable=self.hexcode,
 		      justify='center',
 		      width=size['weight'] // 15,
-		      background='#4387A8').pack()
+		      background=BG).pack()
 
 		Label(textvariable=self.color,
 		                        justify='center',
 		                        width=size['weight'] // 15,
-		                        background='#4387A8').pack()
+		                        background=BG).pack()
 
 		buttons_data = [
 			{"name": "Красный", "hex": "#FF0000"},
